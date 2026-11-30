@@ -1,0 +1,74 @@
+/* Scoped styles for the service-area map. Everything starts with .ksm so nothing else on the site changes. */
+.ksm{--ksm-navy:#12183a;--ksm-blue:#0048a8;--ksm-sky:#30b0f8;--ksm-lime:#b8d808;--ksm-line:#e8ebf7;--ksm-mu:#5b6586;font-family:inherit;color:var(--ksm-navy);width:100%}
+.ksm *,.ksm *::before,.ksm *::after{box-sizing:border-box}
+.ksm-stage{position:relative;background:#fff;border:1px solid var(--ksm-line);border-radius:28px;overflow:hidden;box-shadow:0 26px 50px -28px rgba(18,24,58,.45)}
+.ksm-view{position:relative;height:420px;background:#eaf1fb}
+.ksm-map{position:absolute;left:0;top:0;width:100%;height:420px;z-index:1;background:#eaf1fb}
+.ksm-fallback{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;z-index:2;display:block}
+.ksm.ksm-ready .ksm-fallback{display:none}
+.ksm.ksm-down .ksm-fallback{display:block;z-index:500}
+.ksm-msg{position:absolute;left:12px;right:12px;top:12px;z-index:600;background:#fff;border:1px solid var(--ksm-line);border-radius:14px;padding:10px 14px;font-size:14px;line-height:1.45;box-shadow:0 12px 26px -14px rgba(18,24,58,.5)}
+.ksm-msg[hidden]{display:none}
+.ksm .leaflet-container{font:inherit;font-size:13px;background:#eaf1fb}
+.ksm .leaflet-control-attribution{font-size:11px;max-width:80%}
+.ksm-attr{margin:8px 4px 0;font-size:13px;color:var(--ksm-mu)}
+.ksm-attr a{color:inherit}
+
+/* map drawing */
+.ksm-ring{stroke-dasharray:10 9;animation:ksm-dash 1.3s linear infinite}
+@keyframes ksm-dash{to{stroke-dashoffset:-19}}
+.ksm-sweep{position:absolute;border-radius:50%;pointer-events:none;background:conic-gradient(from 0deg,rgba(48,176,248,0) 0deg,rgba(48,176,248,0) 280deg,rgba(48,176,248,.32) 360deg);animation:ksm-spin 6s linear infinite;z-index:1}
+@keyframes ksm-spin{to{transform:rotate(360deg)}}
+.ksm.ksm-still .ksm-sweep,.ksm.ksm-off .ksm-sweep{animation-play-state:paused}
+.ksm.ksm-still .ksm-sweep{display:none}
+.ksm.ksm-off .ksm-ring{animation-play-state:paused}
+.ksm-pin{position:relative;width:34px;height:34px}
+.ksm-pin::before{content:"";position:absolute;left:3px;top:0;width:28px;height:28px;border-radius:50% 50% 50% 0;background:var(--ksm-blue);transform:rotate(-45deg);border:3px solid #fff;box-shadow:0 8px 16px -4px rgba(0,40,110,.55)}
+.ksm-pin::after{content:"";position:absolute;left:12px;top:9px;width:10px;height:10px;border-radius:50%;background:var(--ksm-lime)}
+.ksm-pin.you::before{background:#7a3ff2}
+.ksm-pin.you::after{background:#fff}
+.ksm-pill{display:inline-block;transform:translate(-50%,-50%);background:#fff;color:var(--ksm-blue);font-weight:700;font-size:13px;line-height:1;padding:6px 10px;border-radius:999px;border:1px solid var(--ksm-line);box-shadow:0 6px 14px -8px rgba(18,24,58,.6);white-space:nowrap}
+.ksm-pill.sm{font-size:12px;font-weight:600;padding:4px 8px;color:var(--ksm-mu)}
+.ksm-pill.zone{color:#b45309}
+.ksm-arrow{width:30px;height:30px;transition:transform .08s linear;filter:drop-shadow(0 3px 4px rgba(0,60,20,.45))}
+.ksm-done{background:#15a05a;color:#fff;font-weight:700;font-size:13px;padding:5px 10px;border-radius:999px;transform:translate(-50%,-140%);white-space:nowrap;box-shadow:0 8px 16px -8px rgba(0,60,20,.6)}
+.ksm-dot{width:14px;height:14px;border-radius:50%;background:#15a05a;border:3px solid #fff;box-shadow:0 4px 10px -2px rgba(0,60,20,.6);transform:translate(-50%,-50%)}
+
+/* controls card */
+.ksm-sheet{background:#fff;padding:16px 18px 18px;border-top:1px solid var(--ksm-line)}
+.ksm-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.ksm-badge{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:14px;padding:7px 14px;border-radius:999px;background:#e4f8d0;color:#2d6a00}
+.ksm-badge::before{content:"";width:9px;height:9px;border-radius:50%;background:currentColor}
+.ksm-badge.closed{background:#ffe6e2;color:#a3281f}
+.ksm-toggle{display:none;min-height:40px;padding:8px 16px;border-radius:999px;border:1px solid var(--ksm-line);background:#f6f8ff;color:var(--ksm-navy);font-family:inherit;font-weight:600;font-size:14px;line-height:1.2;cursor:pointer}
+.ksm-body{margin-top:12px}
+.ksm-label{display:block;font-weight:600;font-size:14px;margin-bottom:6px}
+.ksm-row{display:flex;gap:8px}
+.ksm input[type=text]{flex:1;min-width:0;min-height:44px;border:1.5px solid var(--ksm-line);border-radius:12px;padding:10px 14px;font-family:inherit;font-weight:400;font-size:15px;line-height:1.3;color:var(--ksm-navy);background:#fff}
+.ksm-btn{min-height:44px;padding:10px 18px;border-radius:12px;border:0;background:var(--ksm-navy);color:#fff;font-family:inherit;font-weight:600;font-size:14px;line-height:1.2;cursor:pointer}
+.ksm-btn.ghost{background:#f6f8ff;color:var(--ksm-blue);box-shadow:inset 0 0 0 1.5px var(--ksm-line)}
+.ksm-btn:hover{filter:brightness(1.12)}
+.ksm :focus-visible{outline:3px solid var(--ksm-sky);outline-offset:2px}
+.ksm-form+.ksm-btn{margin-top:8px;width:100%}
+.ksm-result{margin-top:12px;min-height:22px;font-size:15px;line-height:1.5}
+.ksm-result strong{display:block;font-size:16px}
+.ksm-result.ok strong{color:#15803d}
+.ksm-result.no strong{color:#b3261e}
+.ksm-result small{display:block;color:var(--ksm-mu);font-size:13px}
+.ksm-steps{list-style:none;display:flex;gap:6px;margin:14px 0 0;padding:0}
+.ksm-steps li{flex:1;text-align:center;font-size:13px;line-height:1.3;padding:8px 4px;border-radius:10px;background:#f1f3fb;color:var(--ksm-mu);font-weight:600;transition:background .3s,color .3s}
+.ksm-steps li.on{background:var(--ksm-blue);color:#fff}
+.ksm-steps li.done{background:#dff3e6;color:#15803d}
+.ksm-tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+
+@media (min-width:640px){
+  .ksm-view,.ksm-map{height:520px}
+}
+@media (max-width:639px){
+  .ksm-sheet{position:absolute;left:8px;right:8px;bottom:38px;max-height:calc(100% - 60px);overflow:auto;border:1px solid var(--ksm-line);border-radius:20px;box-shadow:0 18px 40px -16px rgba(18,24,58,.6);z-index:700}
+  .ksm-toggle{display:inline-flex;align-items:center}
+  .ksm-body{display:none}
+  .ksm.ksm-open .ksm-body{display:block}
+  .ksm-stage{min-height:420px}
+}
+@media (prefers-reduced-motion:reduce){.ksm-ring,.ksm-sweep{animation:none}.ksm-arrow{transition:none}}

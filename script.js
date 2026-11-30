@@ -1,20 +1,24 @@
 (function(){
 var rm=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 var $=function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))};
+// service radius comes from serviceArea.config.js (single source of truth)
+var SA=window.SERVICE_AREA;
+if(SA&&SA.radiusKm){var rk=String(Math.round(SA.radiusKm*10)/10);$('[data-sa-radius]').forEach(function(e){e.textContent=rk});$('[data-sa-count]').forEach(function(e){e.dataset.count=SA.radiusKm})}
 // menu
 var mb=$('.menu-btn')[0],nav=document.getElementById('nav');
 if(mb)mb.addEventListener('click',function(){var o=nav.classList.toggle('open');mb.setAttribute('aria-expanded',o)});
 // scroll progress bar + header shadow
 var bar=$('.bar')[0],top=$('.top')[0];
-function onScroll(){var h=document.documentElement,p=h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight);if(bar)bar.style.transform='scaleX('+p+')';if(top)top.classList.toggle('sc',h.scrollTop>10)}
+function onScroll(){var h=document.documentElement,p=h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight);if(bar)bar.style.transform='scaleX('+p+')';if(top)top.classList.toggle('sc',h.scrollTop>(top.classList.contains('sc')?8:48))}
 addEventListener('scroll',onScroll,{passive:true});onScroll();
 // reveal
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12,rootMargin:'0px 0px -6% 0px'});
 $('.rv').forEach(function(el){io.observe(el)});
 // counters
-function count(el){var to=+el.dataset.count,pre=el.dataset.pre||'',suf=el.dataset.suf||'',t0=null,d=1500;
+function count(el){var to=+el.dataset.count,pre=el.dataset.pre||'',suf=el.dataset.suf||'',t0=null,d=1500,dec=(String(to).split('.')[1]||'').length;
  if(rm){el.textContent=pre+to.toLocaleString('en-IN')+suf;return}
- function f(t){if(!t0)t0=t;var p=Math.min((t-t0)/d,1),e=1-Math.pow(1-p,3);el.textContent=pre+Math.round(to*e).toLocaleString('en-IN')+suf;if(p<1)requestAnimationFrame(f)}requestAnimationFrame(f)}
+ function fmt(v){return dec?v.toFixed(dec):Math.round(v).toLocaleString('en-IN')}
+ function f(t){if(!t0)t0=t;var p=Math.min((t-t0)/d,1),e=1-Math.pow(1-p,3);el.textContent=pre+fmt(to*e)+suf;if(p<1)requestAnimationFrame(f)}requestAnimationFrame(f)}
 var co=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){count(e.target);co.unobserve(e.target)}})},{threshold:.6});
 $('[data-count]').forEach(function(el){co.observe(el)});
 // hero parallax
