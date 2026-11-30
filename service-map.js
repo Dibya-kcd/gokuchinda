@@ -8,7 +8,7 @@
   var RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var EDIT = /[?&]edit=1(&|$)/.test(location.search);
   var NET_TIMEOUT = 6000, ROUTE_TIMEOUT = CFG.routingTimeoutMs;
-  var L, map, center, mapEl, sheet, msgEl, layerGroup, pulse, sweep, tileLayer, tileKind = 'carto';
+  var L, map, center, mapEl, sheet, msgEl, layerGroup, pulse, sweep, tileLayer;
   var tileFails = 0, tileOk = false, tileTimer, userPin, inView = true, userPaused = RM, token = 0;
   var rideLayer, riderMarker, trail, routeCache = {}, destroyed = false, fitTimer;
 
@@ -135,17 +135,21 @@
   function hideMsg() { msgEl.hidden = true; }
 
   /* ---------- tiles with automatic fallback ---------- */
-  function mkTiles(kind) {
-    var a = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors';
-    if (kind === 'carto') {
-      return L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', { subdomains: 'abcd', maxZoom: 19, attribution: a + ' &copy; <a href="https://carto.com/attributions">CARTO</a>' });
-    }
-    return L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: a });
+  var OSM_ATTR = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors';
+  function providers() {
+    var p = [];
+    // optional: a keyed tile URL (for example a free CARTO or MapTiler key) from the config comes first
+    if (CFG.tileUrl) { p.push({ url: CFG.tileUrl, opts: { maxZoom: 19, attribution: CFG.tileAttribution || OSM_ATTR } }); }
+    p.push({ url: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png', opts: { maxZoom: 19, attribution: OSM_ATTR } });
+    p.push({ url: 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}', opts: { maxZoom: 16, attribution: 'Tiles &copy; Esri &mdash; Esri, HERE, Garmin, &copy; OpenStreetMap contributors' } });
+    return p;
   }
-  function attachTiles(kind) {
-    tileKind = kind; tileFails = 0; tileOk = false;
+  var tileIdx = 0;
+  function attachTiles(i) {
+    var list = providers();
+    tileIdx = i; tileFails = 0; tileOk = false;
     if (tileLayer) { map.removeLayer(tileLayer); }
-    tileLayer = mkTiles(kind);
+    tileLayer = L.tileLayer(list[i].url, list[i].opts);
     tileLayer.on('tileerror', function () { tileFails++; if (tileFails >= 4 && !tileOk) { tilesFailed(); } });
     tileLayer.on('tileload', function () { tileOk = true; clearTimeout(tileTimer); root.classList.remove('ksm-down'); hideMsg(); });
     tileLayer.addTo(map);
@@ -154,7 +158,7 @@
   }
   function tilesFailed() {
     clearTimeout(tileTimer);
-    if (tileKind === 'carto') { attachTiles('osm'); return; }
+    if (tileIdx < providers().length - 1) { attachTiles(tileIdx + 1); return; }
     root.classList.add('ksm-down');
     showMsg('The street map could not load right now, so we are showing our illustrated map. You can still check an address below.');
   }
@@ -358,7 +362,7 @@
     map = L.map(mapEl, { zoomControl: true, attributionControl: true, scrollWheelZoom: false, zoomSnap: 0.25, minZoom: 5, maxZoom: 18, center: ll(center), zoom: 12 });
     sweep = L.DomUtil.create('div', 'ksm-sweep'); var op = map.getPane('overlayPane'); op.insertBefore(sweep, op.firstChild);
     map.on('zoomstart', function () { sweep.style.display = 'none'; }).on('zoomend viewreset', placeSweep);
-    attachTiles('carto');
+    attachTiles(0);
     drawMarket(); drawZones(); fit(); startPulse();
     rideLayer = L.layerGroup().addTo(map);
     map.on('click', function (e) { checkPoint({ lat: e.latlng.lat, lng: e.latlng.lng }, '').catch(function () { say('Something went wrong. Please try again.'); }); });

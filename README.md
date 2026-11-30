@@ -42,6 +42,13 @@ The pin currently uses the town-centre coordinates of Kuchinda as a PLACEHOLDER.
 
 Customers never see the draggable pin or the copy button; they only appear with `?edit=1`.
 
+### About the map tiles
+
+The map uses free OpenStreetMap tiles by default, with Esri tiles as an automatic backup. No key is needed.
+(CARTO tiles were removed because CARTO now requires an API key.) For heavy traffic, paste a keyed tile URL
+and its credit text into `tileUrl` and `tileAttribution` in `serviceArea.config.js`; the map then uses it first.
+OpenStreetMap tiles only load from a real website address (https), not when you double-click the HTML file.
+
 ### Other settings in the same file
 
 - `hours` (open, close, timezone) drives the "Open now / Closed" badge on the map.

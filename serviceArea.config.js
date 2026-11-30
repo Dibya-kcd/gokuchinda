@@ -8,6 +8,10 @@
  *                   Open the site with ?edit=1 (for example index.html?edit=1), drag the pin to the
  *                   old bus stand / main market, press "Copy coordinates", and paste lat and lng here.
  *  extraZones    -> optional extra rings, e.g. [{ "radiusKm": 5, "label": "Extra fee zone" }]
+
+ *  tileUrl       -> optional. The map uses free OpenStreetMap tiles by default (no key). For heavy traffic you can
+ *                   paste a keyed tile URL here (for example a free CARTO or MapTiler key restricted to your domain)
+ *                   and set tileAttribution to the provider's required credit text.
  *  demoDrops     -> sample drop points for the rider demo. bearingDeg = compass direction from the
  *                   market, fraction = how far (as a share of radiusKm). They move with the radius.
  *
@@ -21,6 +25,8 @@ window.SERVICE_AREA = {
   "speedKmh": 20,
   "prepMinutes": 10,
   "geocodeLimitKm": 15,
+  "tileUrl": "",
+  "tileAttribution": "",
   "routingTimeoutMs": 4000,
   "demoDrops": [
     { "label": "Sample drop 1", "bearingDeg": 35, "fraction": 0.7 },
