@@ -4,9 +4,9 @@
  *  radiusKm      -> delivery radius in kilometres. Change this one number and the map circle,
  *                   dimmed area, pulse, radar sweep, guide rings, labels, address check,
  *                   "outside area" message and every "X km" in the page text all follow.
- *  market        -> PLACEHOLDER: this is the town centre of Kuchinda, NOT the exact market.
- *                   Open the site with ?edit=1 (for example index.html?edit=1), drag the pin to the
- *                   old bus stand / main market, press "Copy coordinates", and paste lat and lng here.
+ *  market        -> the centre point of the delivery circle (Kuchinda business centre).
+ *                   To move it: open the site with ?edit=1 (for example index.html?edit=1), drag the pin,
+ *                   press "Copy coordinates", and paste lat and lng here.
  *  extraZones    -> optional extra rings, e.g. [{ "radiusKm": 5, "label": "Extra fee zone" }]
 
  *  tileUrl       -> optional. The map uses free OpenStreetMap tiles by default (no key). For heavy traffic you can
@@ -18,7 +18,7 @@
  * Keep this file valid JSON inside the braces (double quotes, no comments inside, no trailing commas).
  */
 window.SERVICE_AREA = {
-  "market": { "name": "Kuchinda main market (old bus stand)", "lat": 21.73, "lng": 84.35 },
+  "market": { "name": "Kuchinda main market", "lat": 21.74284575329791, "lng": 84.35095400850214 },
   "radiusKm": 3,
   "extraZones": [],
   "hours": { "open": "08:00", "close": "21:00", "timezone": "Asia/Kolkata" },

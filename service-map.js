@@ -259,7 +259,7 @@
     dropUserPin(p);
     var d = haversine(center, p), z = zoneFor(d), cn = closedNote();
     if (!z) {
-      say('<strong>Outside our area (' + fmtKm(d) + ' km away)</strong><small>We deliver within ' + fmtKm(maxRadius()) + ' km of ' + esc(CFG.market.name) + '.</small>' + (cn ? '<small>' + esc(cn) + '</small>' : ''), 'no');
+      say('<strong>Outside our area (' + fmtKm(Math.ceil(d * 10) / 10) + ' km away)</strong><small>We deliver within ' + fmtKm(maxRadius()) + ' km of ' + esc(CFG.market.name) + '.</small>' + (cn ? '<small>' + esc(cn) + '</small>' : ''), 'no');
       return Promise.resolve();
     }
     say('<strong>We deliver to you' + (z.main ? '' : ' (' + esc(z.label) + ')') + '</strong><small>Checking road distance...</small>', 'ok');

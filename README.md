@@ -31,12 +31,12 @@ every "X km" sentence on every page (home, services, FAQ, policy pages) follow t
 The area between the main radius and the extra zone shows as "We deliver to you (Extra fee zone)".
 Leave it as `[]` for no extra ring.
 
-### Set the exact market pin (do this once)
+### Move the centre pin (only if you ever need to)
 
-The pin currently uses the town-centre coordinates of Kuchinda as a PLACEHOLDER.
+The circle is centred on the Kuchinda business centre: 21.742846, 84.350954.
 
 1. Open `index.html?edit=1` (add `?edit=1` to the page address).
-2. Scroll to "Service area and hours", drag the blue pin onto the old bus stand / main market.
+2. Scroll to "Service area and hours" and drag the blue pin to the new spot.
 3. Press **Copy coordinates**.
 4. In `serviceArea.config.js` replace `"lat"` and `"lng"` under `"market"` with the copied numbers.
 
