@@ -314,3 +314,9 @@ td{padding:16px 20px;border-top:1px solid var(--line);vertical-align:top}
 .f3{right:0;top:24%;width:80px}.f8{left:-3%;top:38%;width:92px}
 .f9{right:1%;bottom:30%;width:84px;filter:blur(1.5px)}.f5{left:1%;bottom:4%;width:96px;filter:blur(2px)}
 @media (max-width:600px){.f1{width:50px}.f3{width:54px}.f6{width:76px;left:30%}.f7{width:62px}.f4,.f5,.f8,.f9{display:none}}
+
+/* shop-to-door animation */
+.flow{border-radius:32px;overflow:hidden;background:#fff;border:6px solid #fff;box-shadow:0 30px 60px -30px rgba(18,24,58,.5)}
+.flow-in{overflow-x:auto;border-radius:24px;-webkit-overflow-scrolling:touch}
+.flow img{width:100%;height:auto;display:block}
+@media (max-width:760px){.flow img{width:760px;max-width:none}}
