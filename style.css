@@ -215,16 +215,47 @@ td{padding:16px 20px;border-top:1px solid var(--line);vertical-align:top}
 .doc li{margin-bottom:.45em}
 
 /* footer */
-.site-foot{background:var(--soft);border-top:1px solid var(--line);padding:68px 0 28px;font-size:.92rem;color:var(--mu)}
-.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px}
-.site-foot .logo{margin-bottom:20px}.site-foot .logo img{height:100px}.site-foot p{max-width:34ch}
-.site-foot h3{font-size:.95rem;margin-bottom:.8em;text-transform:uppercase}
-.site-foot ul{list-style:none;padding:0;margin:0}.site-foot li{margin-bottom:8px}
-.site-foot a{color:var(--mu);text-decoration:none}.site-foot a:hover{color:var(--blue)}
-.copy{border-top:1px solid var(--line);margin:34px 0 0;padding-top:20px;font-size:.86rem}
-.wa-float{position:fixed;right:20px;bottom:20px;z-index:80;width:60px;height:60px;border-radius:50%;background:#16b45f;color:#fff;display:grid;place-items:center;animation:ring 2.6s infinite}
-.wa-float .wa-g{width:32px;height:32px}
-@keyframes ring{0%{box-shadow:0 0 0 0 rgba(22,180,95,.55),0 14px 28px -8px rgba(18,140,74,.7)}70%,100%{box-shadow:0 0 0 18px rgba(22,180,95,0),0 14px 28px -8px rgba(18,140,74,.7)}}
+.site-foot{padding:0;font-size:.92rem;color:#fff}
+/* feedback strip */
+.foot-fb{background:#eaf1ff;text-align:center;padding:44px 24px 48px}
+.foot-fb p{margin:0 0 22px;font-size:1rem;color:var(--ink);font-weight:500;max-width:none}
+.fb-btn{display:inline-block;background:#fff;color:var(--ink);font:600 .95rem var(--f);text-decoration:none;padding:12px 34px;border-radius:999px;border:1px solid var(--ink);transition:background .2s,color .2s,transform .2s}
+.fb-btn:hover{background:var(--ink);color:#fff;transform:translateY(-2px)}
+.site-foot .fb-btn{color:var(--ink)}.site-foot .fb-btn:hover{color:#fff}
+/* link footer */
+.foot-main{background:var(--blue);padding:30px 24px 104px;text-align:center}
+.foot-links{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 28px;max-width:1100px;margin:0 auto}
+.site-foot .foot-links a{color:#fff;text-decoration:none;font-size:.82rem;font-weight:500;line-height:1.4}
+.site-foot .foot-links a:hover{text-decoration:underline;color:#fff}
+.foot-main .copy{border:0;margin:26px auto 0;padding:0;font-size:.75rem;color:#fff;max-width:none}
+/* happy rider widget */
+.rider-float{position:fixed;right:20px;bottom:20px;z-index:80;width:84px;height:84px;border-radius:50%;display:block;text-decoration:none;background:#fff;box-shadow:0 14px 30px -8px rgba(0,72,168,.55),0 0 0 4px #fff;animation:rf-pulse 2.8s infinite;transition:transform .25s}
+.rider-float:hover{transform:scale(1.07) rotate(-3deg)}
+.rider-float svg{width:100%;height:100%;border-radius:50%}
+@keyframes rf-pulse{0%{box-shadow:0 14px 30px -8px rgba(0,72,168,.55),0 0 0 4px #fff,0 0 0 4px rgba(48,176,248,.55)}70%,100%{box-shadow:0 14px 30px -8px rgba(0,72,168,.55),0 0 0 4px #fff,0 0 0 22px rgba(48,176,248,0)}}
+.rf-ride{animation:rf-bob .55s ease-in-out infinite alternate}
+@keyframes rf-bob{from{transform:translateY(0) rotate(0)}to{transform:translateY(-1.8px) rotate(-.9deg)}}
+.rf-wheel{transform-box:fill-box;transform-origin:center;animation:rf-spin .6s linear infinite}
+@keyframes rf-spin{to{transform:rotate(360deg)}}
+.rf-wave{transform-origin:42px 42px;animation:rf-wave 1s ease-in-out infinite alternate}
+@keyframes rf-wave{from{transform:rotate(-14deg)}to{transform:rotate(16deg)}}
+.rf-eye{transform-box:fill-box;transform-origin:center;animation:rf-blink 3.6s infinite}
+@keyframes rf-blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+.rf-road{stroke-dasharray:9 11;animation:rf-road .5s linear infinite}
+@keyframes rf-road{to{stroke-dashoffset:-20}}
+.rf-sp{animation:rf-sp .9s linear infinite}
+.rf-sp:nth-child(2){animation-delay:.3s}.rf-sp:nth-child(3){animation-delay:.6s}
+@keyframes rf-sp{0%{transform:translateX(10px);opacity:0}30%{opacity:.9}100%{transform:translateX(-14px);opacity:0}}
+.rf-heart{transform-box:fill-box;transform-origin:center;opacity:0;animation:rf-heart 3.2s ease-out infinite}
+.rf-heart.b{animation-delay:1.6s}
+@keyframes rf-heart{0%{opacity:0;transform:translate(0,6px) scale(.2)}15%{opacity:1;transform:translate(0,0) scale(1.15)}60%{opacity:1;transform:translate(2px,-7px) scale(1)}100%{opacity:0;transform:translate(3px,-13px) scale(.8)}}
+.rf-tip{position:absolute;right:98px;top:50%;transform:translate(10px,-50%) scale(.9);transform-origin:right center;white-space:nowrap;background:var(--ink);color:#fff;font:600 .85rem/1.3 var(--f);padding:10px 16px;border-radius:14px;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;box-shadow:0 12px 24px -10px rgba(18,24,58,.6)}
+.rf-tip::after{content:"";position:absolute;right:-6px;top:50%;width:12px;height:12px;background:var(--ink);transform:translateY(-50%) rotate(45deg);border-radius:2px}
+.rider-float:hover .rf-tip,.rider-float:focus-visible .rf-tip{opacity:1;transform:translate(0,-50%) scale(1)}
+.rider-float .rf-tip{animation:rf-tip 7s 2.5s 1 both}
+@keyframes rf-tip{0%{opacity:0;transform:translate(10px,-50%) scale(.9)}8%,80%{opacity:1;transform:translate(0,-50%) scale(1)}100%{opacity:0;transform:translate(10px,-50%) scale(.9)}}
+.rider-float:hover .rf-tip,.rider-float:focus-visible .rf-tip{animation:none}
+@media (max-width:600px){.rider-float{width:70px;height:70px;right:14px;bottom:14px}.rf-tip{right:84px;font-size:.78rem}.foot-links{gap:10px 18px}}
 
 .js .rv{opacity:0;transform:translateY(30px);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1);transition-delay:var(--d,0ms)}
 .js .rv.in{opacity:1;transform:none}
@@ -237,7 +268,7 @@ td{padding:16px 20px;border-top:1px solid var(--line);vertical-align:top}
 @media (max-width:1020px){
   .hero .w{grid-template-columns:1fr;min-height:0;padding-top:30px}
   .stage{min-height:440px;max-width:600px;margin:0 auto;width:100%}
-  .split,.area,.two,.price,.foot-grid,.doc-grid{grid-template-columns:1fr}
+  .split,.area,.two,.price,.doc-grid{grid-template-columns:1fr}
   .stats,.cats{grid-template-columns:repeat(2,1fr)}
   .stick,.toc{position:static}
   .menu-btn{display:block}
@@ -287,7 +318,6 @@ td{padding:16px 20px;border-top:1px solid var(--line);vertical-align:top}
 @media (max-width:600px){.ring3d{width:112px;height:112px;left:26%}}
 @media (prefers-reduced-motion:reduce){.tl{opacity:1;transform:none}.rtilt{transform:rotateY(-14deg)}}
 
-.site-foot a.btn{color:#fff}.site-foot a.btn:hover{color:#fff}
 
 .sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .hero .lead{font-size:1.2rem;line-height:1.7;color:var(--tx);max-width:52ch}
