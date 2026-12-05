@@ -106,7 +106,7 @@
     sheet = el('div', 'ksm-sheet');
     sheet.innerHTML =
       '<div class="ksm-head"><span class="ksm-badge" id="ksm-badge" role="status"></span>' +
-      '<button type="button" class="ksm-toggle" id="ksm-toggle" aria-expanded="false" aria-controls="ksm-body">Check your address</button></div>' +
+      '</div>' +
       '<div class="ksm-body" id="ksm-body">' +
       '<form class="ksm-form" id="ksm-form" novalidate><label class="ksm-label" for="ksm-q">Address or landmark</label>' +
       '<div class="ksm-row"><input id="ksm-q" type="text" autocomplete="off" placeholder="A landmark, school or street name"><button class="ksm-btn" type="submit">Check</button></div></form>' +
@@ -116,9 +116,6 @@
       '<div class="ksm-tools"><button type="button" class="ksm-btn ghost" id="ksm-pause" aria-pressed="false">Pause demo</button>' +
       (EDIT ? '<button type="button" class="ksm-btn ghost" id="ksm-copy">Copy coordinates</button>' : '') + '</div></div>';
     root.querySelector('.ksm-stage').appendChild(sheet);
-    document.getElementById('ksm-toggle').addEventListener('click', function () {
-      var o = root.classList.toggle('ksm-open'); this.setAttribute('aria-expanded', o ? 'true' : 'false');
-    });
     document.getElementById('ksm-form').addEventListener('submit', function (e) { e.preventDefault(); onAddress(document.getElementById('ksm-q').value); });
     document.getElementById('ksm-loc').addEventListener('click', onLocate);
     document.getElementById('ksm-pause').addEventListener('click', function () { userPaused = !userPaused; syncPauseBtn(); });
@@ -129,7 +126,11 @@
     var b = document.getElementById('ksm-pause'); if (!b) { return; }
     b.textContent = userPaused ? 'Play demo' : 'Pause demo'; b.setAttribute('aria-pressed', userPaused ? 'true' : 'false');
   }
-  function say(html, cls) { var r = document.getElementById('ksm-result'); r.className = 'ksm-result' + (cls ? ' ' + cls : ''); r.innerHTML = html; }
+  function say(html, cls) {
+    var r = document.getElementById('ksm-result'); r.className = 'ksm-result' + (cls ? ' ' + cls : ''); r.innerHTML = html;
+    // on phones the answer sits under the map, so bring it into view after a tap on the map
+    if (window.innerWidth < 640 && r.scrollIntoView) { try { r.scrollIntoView({ block: 'nearest', behavior: RM ? 'auto' : 'smooth' }); } catch (e) {} }
+  }
   function esc(t) { var d = document.createElement('div'); d.textContent = t; return d.innerHTML; }
   function showMsg(t) { msgEl.textContent = t; msgEl.hidden = false; }
   function hideMsg() { msgEl.hidden = true; }
@@ -199,7 +200,7 @@
   function fit() {
     if (!map) { return; }
     var o = maxRadius(), sw = dest(dest(center, 270, o), 180, o), ne = dest(dest(center, 90, o), 0, o);
-    var mobile = window.innerWidth < 640, padB = mobile && sheet ? Math.min(sheet.offsetHeight + 50, 190) : 14;
+    var padB = 14;
     map.invalidateSize(false);
     map.fitBounds([ll(sw), ll(ne)], { paddingTopLeft: [14, 14], paddingBottomRight: [14, padB], animate: false });
     placeSweep();

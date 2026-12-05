@@ -65,10 +65,10 @@
   .ksm-view,.ksm-map{height:520px}
 }
 @media (max-width:639px){
-  .ksm-sheet{position:absolute;left:8px;right:8px;bottom:38px;max-height:calc(100% - 60px);overflow:auto;border:1px solid var(--ksm-line);border-radius:20px;box-shadow:0 18px 40px -16px rgba(18,24,58,.6);z-index:700}
-  .ksm-toggle{display:inline-flex;align-items:center}
-  .ksm-body{display:none}
-  .ksm.ksm-open .ksm-body{display:block}
-  .ksm-stage{min-height:420px}
+  .ksm-toggle{display:none}
+  .ksm-body{display:block}
+  .ksm-sheet{padding:14px 14px 16px}
+  .ksm-steps li{font-size:13px;padding:8px 2px}
 }
 @media (prefers-reduced-motion:reduce){.ksm-ring,.ksm-sweep{animation:none}.ksm-arrow{transition:none}}
+.ksm{min-width:0;max-width:100%}

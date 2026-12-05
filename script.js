@@ -36,5 +36,5 @@ if(tl){var prog=tl.querySelector('.prog'),lis=$('li',tl);
  addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd()}
 // order widget -> WhatsApp message
 var sel=$('#cat')[0],go=$('#go')[0];
-if(sel&&go){function mk(){go.href='https://wa.me/917847033450?text='+encodeURIComponent('Hi GO KUCHINDA, I want to order '+sel.value+'.')}sel.addEventListener('change',mk);mk()}
+if(sel&&go){function mk(){var svc=sel.options[sel.selectedIndex].parentNode.label==='Home services',verb=svc?'book':'order';go.href='https://wa.me/917847033450?text='+encodeURIComponent('Hi GO KUCHINDA, I want to '+verb+' '+sel.value+'.');var tn=go.childNodes[go.childNodes.length-1];if(tn&&tn.nodeType===3)tn.textContent=svc?'Book now':'Order now'}sel.addEventListener('change',mk);mk()}
 })();
